@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Inicio - FlaskApp{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-5 fw-bold mb-3">Bienvenido a FlaskApp</h1>
+  <p class="text-secondary mb-4" style="max-width:480px; margin:0 auto;">
+    Sistema de <strong>registro</strong>, <strong>autenticacion</strong> y
+    <strong>visualizacion</strong> de usuarios con Python y Flask.
+  </p>
+
+  {% if session.get('usuario') %}
+  <div class="card bg-black border-secondary mx-auto p-4" style="max-width:440px;">
+    <h5 class="mb-3">Sesion activa</h5>
+    <p class="text-secondary mb-4">Sesion como <strong class="text-light">{{ session['usuario'] }}</strong>.</p>
+    <div class="d-flex gap-2 justify-content-center">
+      <a href="{{ url_for('perfil') }}" class="btn btn-outline-light">Ver mi perfil</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Cerrar sesion</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="d-flex gap-3 justify-content-center">
+    <a href="{{ url_for('registro') }}" class="btn btn-outline-success px-4">Registrarse</a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-light px-4">Iniciar Sesion</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="row g-3 mt-3">
+  <div class="col-md-4">
+    <div class="card bg-black border-secondary h-100 p-3">
+      <h6 class="text-light mb-2">&#128221; Registro</h6>
+      <p class="text-secondary small mb-0">Crea tu cuenta con nombre, correo y usuario.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card bg-black border-secondary h-100 p-3">
+      <h6 class="text-light mb-2">&#128272; Autenticacion</h6>
+      <p class="text-secondary small mb-0">Inicia sesion de forma segura.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card bg-black border-secondary h-100 p-3">
+      <h6 class="text-light mb-2">&#128100; Perfil</h6>
+      <p class="text-secondary small mb-0">Visualiza tus datos personales.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
